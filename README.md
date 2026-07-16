@@ -1,5 +1,7 @@
 # codex-profile-sync
 
+[简体中文](README.zh-CN.md) | English
+
 `codex-profile-sync` safely applies a private, portable Codex source bundle on
 macOS, Windows, and Linux. The engine is public; your settings, named Codex
 profiles, MCP declarations, plugin preferences, and optional skills stay in a
