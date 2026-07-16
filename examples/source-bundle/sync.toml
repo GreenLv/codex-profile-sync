@@ -1,0 +1,15 @@
+schema_version = 1
+profile_id = "portable-codex"
+
+[config]
+common = "config/common.toml"
+platform_dir = "config/platforms"
+managed_paths = []
+remove_paths = []
+
+[named_profiles]
+directory = "profiles"
+
+[skills]
+directory = "skills"
+enabled = false
