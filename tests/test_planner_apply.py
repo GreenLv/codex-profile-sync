@@ -46,7 +46,8 @@ def test_apply_is_idempotent_and_preserves_unmanaged_content(
     assert (codex_home / "review.config.toml").is_file()
     installed = isolated_home / ".agents" / "skills" / "example" / "tool.sh"
     assert installed.is_file()
-    assert installed.stat().st_mode & 0o111
+    if os.name != "nt":
+        assert installed.stat().st_mode & 0o111
 
     second = build_plan(bundle, requested_platform="linux", codex_home=codex_home)
     assert not second.changes
