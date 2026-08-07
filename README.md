@@ -32,10 +32,12 @@ and [user skills](https://learn.chatgpt.com/docs/customization/skills).
 Python 3.11 or newer is required.
 
 ```shell
-pipx install .
+pipx install codex-profile-sync
+# or
+uv tool install codex-profile-sync
 ```
 
-For development:
+For development from a source checkout:
 
 ```shell
 python -m pip install -e '.[dev]'
@@ -147,5 +149,5 @@ real Codex configuration.
 
 ## Status
 
-Version `0.1.0` is an alpha release. The source-bundle schema is versioned, but
+Version `0.1.1` is an alpha release. The source-bundle schema is versioned, but
 the CLI may gain additional safe, backwards-compatible checks before `1.0`.
