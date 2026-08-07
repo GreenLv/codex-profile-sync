@@ -30,10 +30,12 @@ memories、插件缓存或任何其他 Codex 运行时状态。完整边界请�
 需要 Python 3.11 或更高版本。
 
 ```shell
-pipx install .
+pipx install codex-profile-sync
+# 或
+uv tool install codex-profile-sync
 ```
 
-开发环境安装：
+从源码 checkout 安装开发环境：
 
 ```shell
 python -m pip install -e '.[dev]'
@@ -138,5 +140,5 @@ python scripts/audit_public_tree.py .
 
 ## 当前状态
 
-`0.1.0` 是 alpha 版本。Source-bundle schema 已进行版本化，但在 `1.0` 之前，CLI
+`0.1.1` 是 alpha 版本。Source-bundle schema 已进行版本化，但在 `1.0` 之前，CLI
 仍可能增加安全且向后兼容的检查。

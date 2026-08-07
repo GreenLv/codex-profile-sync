@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codex-profile-sync"
-version = "0.1.0"
+version = "0.1.1"
 description = "Safely apply a private, portable Codex profile across operating systems."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "codex-profile-sync contributors" }]
+authors = [{ name = "Gerui Lv" }]
 keywords = ["codex", "configuration", "sync", "skills"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -27,6 +27,12 @@ dependencies = [
   "platformdirs>=4.0,<5",
   "tomlkit>=0.11,<1",
 ]
+
+[project.urls]
+Homepage = "https://greenlv.github.io/blogs/one-codex-setup-safely-reused-across-computers/"
+Repository = "https://github.com/GreenLv/codex-profile-sync"
+Issues = "https://github.com/GreenLv/codex-profile-sync/issues"
+Documentation = "https://github.com/GreenLv/codex-profile-sync#readme"
 
 [project.optional-dependencies]
 dev = [
