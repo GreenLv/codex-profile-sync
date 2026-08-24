@@ -1,31 +1,20 @@
 # codex-profile-sync
 
-[简体中文](README.zh-CN.md) | English
+[简体中文](README.zh-CN.md) | English | [Changelog](CHANGELOG.md)
 
-`codex-profile-sync` safely applies a private, portable Codex source bundle on
-macOS, Windows, and Linux. The engine is public; your settings, named Codex
-profiles, MCP declarations, plugin preferences, and optional skills stay in a
-separate private directory or private Git repository.
+Keep the same Codex setup when you move to another Mac, Windows PC, or Linux machine. `codex-profile-sync` reads a private source bundle and applies only the settings and files you explicitly declare.
 
-The tool is deliberately one-way. It reads an already checked-out source bundle
-and applies declared settings to the current machine. It never runs `git pull`,
-`git push`, plugin installation, MCP login, or any network request.
+The engine can stay public while your configuration remains in a separate private directory or private Git repository. The tool does not run Git, install plugins, sign in to MCP servers, or make network requests.
 
-## What it manages
+## What moves between machines
 
-- Explicitly declared keys in `$CODEX_HOME/config.toml` (default:
-  `$HOME/.codex/config.toml`).
+- Explicitly declared keys in `$CODEX_HOME/config.toml` (default: `$HOME/.codex/config.toml`).
 - Named Codex profile files such as `review.config.toml` under `CODEX_HOME`.
-- Optional user skills under `$HOME/.agents/skills`, with ownership tracked by
-  content hashes.
+- Optional user skills under `$HOME/.agents/skills`, with ownership tracked by content hashes.
 
-It never manages authentication, OAuth state, history, sessions, logs, SQLite
-databases, caches, memories, plugin caches, or any other Codex runtime state.
-See [the threat model](docs/THREAT_MODEL.md) for the complete boundary.
+It never manages authentication, OAuth state, history, sessions, logs, SQLite databases, caches, memories, plugin caches, or any other Codex runtime state. See [the threat model](docs/THREAT_MODEL.md) for the complete boundary.
 
-The paths above follow the current official Codex documentation for
-[configuration profiles](https://learn.chatgpt.com/docs/config-file/config-advanced)
-and [user skills](https://learn.chatgpt.com/docs/customization/skills).
+The paths above follow the current official Codex documentation for [configuration profiles](https://learn.chatgpt.com/docs/config-file/config-advanced) and [user skills](https://learn.chatgpt.com/docs/customization/skills).
 
 ## Install
 
@@ -43,17 +32,15 @@ For development from a source checkout:
 python -m pip install -e '.[dev]'
 ```
 
-## Create a private source bundle
+## First use
 
-Choose a directory that is not inside this public engine checkout:
+Create the private bundle outside this public engine checkout:
 
 ```shell
 codex-profile-sync init "$HOME/private-codex-profile"
 ```
 
-The command creates files but does not initialize Git or configure a remote.
-If you use Git to carry the bundle across machines, keep that repository
-private and update it yourself before applying:
+The command creates files but does not initialize Git or configure a remote. If you use Git to carry the bundle across machines, keep that repository private and update it yourself before applying:
 
 ```shell
 git -C "$HOME/private-codex-profile" pull --ff-only
@@ -61,10 +48,9 @@ codex-profile-sync plan --source "$HOME/private-codex-profile"
 codex-profile-sync apply --source "$HOME/private-codex-profile"
 ```
 
-Review the plan before applying. `apply` prompts by default; use `--yes` only in
-controlled automation.
+Review the plan before applying. `apply` prompts by default; use `--yes` only in controlled automation.
 
-## Source bundle format
+## Configure the bundle
 
 Every bundle contains `sync.toml`:
 
@@ -86,22 +72,13 @@ directory = "skills"
 enabled = false
 ```
 
-Portable values go in `config/common.toml`. Platform overlays go in
-`config/platforms/macos.toml`, `windows.toml`, and `linux.toml`; the selected
-overlay wins over common values.
+Portable values go in `config/common.toml`. Platform overlays go in `config/platforms/macos.toml`, `windows.toml`, and `linux.toml`; the selected overlay wins over common values.
 
-`managed_paths` is an allowlist. Exact paths manage a scalar or table. The only
-supported wildcards are `plugins.*` and `mcp_servers.*`; they expand to the
-specific entries present in the source files. Undeclared local configuration is
-preserved, including comments.
+`managed_paths` is an allowlist. Exact paths manage a scalar or table. The only supported wildcards are `plugins.*` and `mcp_servers.*`; they expand to the specific entries present in the source files. Undeclared local configuration is preserved, including comments.
 
-`remove_paths` is the only explicit deletion interface. A value can be removed
-only when this profile previously managed it and the local value still matches
-the recorded hash. Removing an entry from `managed_paths` merely relinquishes
-ownership.
+`remove_paths` is the only explicit deletion interface. A value can be removed only when this profile previously managed it and the local value still matches the recorded hash. Removing an entry from `managed_paths` merely relinquishes ownership.
 
-Protected runtime-owned areas—including project trust, plugin marketplace
-paths, desktop runtime settings, and `mcp_servers.node_repl`—cannot be managed.
+Protected runtime-owned areas—including project trust, plugin marketplace paths, desktop runtime settings, and `mcp_servers.node_repl`—cannot be managed.
 
 ## Commands
 
@@ -123,17 +100,11 @@ Exit codes are:
 
 JSON plans expose only action names and paths, never configuration values.
 
-## Safe file ownership
+## Conflicts, backups, and rollback
 
-Named profiles and skills use a local state file in the platform's application
-state directory. An existing identical file can be adopted. A different
-unregistered file is never overwritten. Once managed, a file is updated or
-deleted only while its content still matches the previous hash; local edits
-become conflicts.
+Named profiles and skills use a local state file in the platform's application state directory. An existing identical file can be adopted. A different unregistered file is never overwritten. Once managed, a file is updated or deleted only while its content still matches the previous hash; local edits become conflicts.
 
-Source and target symlinks are rejected. Writes are atomic, existing files are
-backed up outside both repositories, and a failed multi-file apply attempts to
-restore every changed target.
+Source and target symlinks are rejected. Writes are atomic, existing files are backed up outside both repositories, and a failed multi-file apply attempts to restore every changed target.
 
 ## Development
 
@@ -144,10 +115,8 @@ python -m build
 python scripts/audit_public_tree.py .
 ```
 
-Tests use temporary home and state directories and never touch the developer's
-real Codex configuration.
+Tests use temporary home and state directories and never touch the developer's real Codex configuration.
 
 ## Status
 
-Version `0.1.1` is an alpha release. The source-bundle schema is versioned, but
-the CLI may gain additional safe, backwards-compatible checks before `1.0`.
+Version `0.1.1` is an alpha release. The source-bundle schema is versioned, but the CLI may gain additional safe, backwards-compatible checks before `1.0`.

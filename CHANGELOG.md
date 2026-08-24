@@ -1,24 +1,23 @@
 # Changelog
 
-All notable public releases are documented here.
+[简体中文](CHANGELOG.zh-CN.md)
+
+Public releases are listed newest first.
 
 ## Unreleased
 
-No changes yet.
+No user-facing changes yet.
 
 ## 0.1.1 - 2026-08-07
 
 ### Changed
 
-- Prepared package metadata and first-class `pipx`/`uv` installation from PyPI.
-- Added project, issue, documentation, and homepage links plus the public author
-  identity.
-- Pinned all GitHub Actions to immutable commits and added OIDC-only Trusted
-  Publishing workflows for separately gated TestPyPI and PyPI environments.
+- Normal installation no longer requires a source checkout. Install the published package with `pipx install codex-profile-sync` or `uv tool install codex-profile-sync`.
+- Package pages now link directly to the project homepage, documentation, and issue tracker.
 
-### Validation
+### Maintainer changes
 
-- Added an automated consistency check for package, source, and bilingual
-  README versions.
+- TestPyPI and PyPI publishing use separately approved OIDC workflows, with GitHub Actions pinned to exact commits.
+- An automated check keeps the package version and both README editions consistent.
 
-No CLI command, exit code, source-bundle schema, or protected path changed.
+The commands, exit codes, private bundle format, and protected configuration paths did not change in this release.
