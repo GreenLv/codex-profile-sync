@@ -6,6 +6,8 @@
 
 同步引擎可以公开，真实配置则保存在单独的私有目录或私有 Git 仓库中。工具不会运行 Git、安装插件、登录 MCP 服务，也不会发起网络请求。
 
+如果你的目标不只是跨机器同步 Codex 配置，而是希望在更多 Agent 平台之间复用 Skill 和配置，可以了解 [`skillferry`](https://github.com/GreenLv/skillferry)。它面向 Codex、Claude Code 和 DeepSeek Harness 提供工作区级的可移植性；只需要同步 Codex profile 时，继续使用本工具即可。
+
 ## 可以带到另一台机器的内容
 
 - `$CODEX_HOME/config.toml` 中显式声明的配置键；`CODEX_HOME` 默认是 `$HOME/.codex`。

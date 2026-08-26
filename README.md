@@ -6,6 +6,8 @@ Keep the same Codex setup when you move to another Mac, Windows PC, or Linux mac
 
 The engine can stay public while your configuration remains in a separate private directory or private Git repository. The tool does not run Git, install plugins, sign in to MCP servers, or make network requests.
 
+If you want to reuse skills and agent configuration across more platforms than Codex, see [`skillferry`](https://github.com/GreenLv/skillferry). It provides a workspace-oriented portability layer for Codex, Claude Code, and DeepSeek Harness; use this repository when you only need Codex profile synchronization.
+
 ## What moves between machines
 
 - Explicitly declared keys in `$CODEX_HOME/config.toml` (default: `$HOME/.codex/config.toml`).
