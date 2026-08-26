@@ -1,6 +1,6 @@
 # codex-profile-sync
 
-[简体中文](README.zh-CN.md) | English | [Changelog](CHANGELOG.md)
+[简体中文](README.zh-CN.md) | English | [Introduction](https://greenlv.github.io/blogs/one-codex-setup-safely-reused-across-computers/) | [Changelog](CHANGELOG.md)
 
 Keep the same Codex setup when you move to another Mac, Windows PC, or Linux machine. `codex-profile-sync` reads a private source bundle and applies only the settings and files you explicitly declare.
 

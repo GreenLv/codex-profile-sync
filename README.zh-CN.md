@@ -1,6 +1,6 @@
 # codex-profile-sync
 
-简体中文 | [English](README.md) | [更新日志](CHANGELOG.zh-CN.md)
+简体中文 | [English](README.md) | [介绍文章](https://blog.csdn.net/LvGreat/article/details/162945653) | [更新日志](CHANGELOG.zh-CN.md)
 
 换到另一台 Mac、Windows PC 或 Linux 机器时，不必重新配置 Codex。`codex-profile-sync` 读取一份私有配置包（source bundle），只应用你明确声明的设置和文件。
 
